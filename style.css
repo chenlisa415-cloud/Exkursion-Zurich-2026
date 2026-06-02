@@ -1,0 +1,217 @@
+/* Grundlegendes */
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f4f4f4;
+}
+
+/* Header */
+.brand-top {
+width: 100%;
+background-color: #333;
+color: #fff;
+padding: 10px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-sizing: border-box;
+}
+
+.brand-left {
+display: flex;
+align-items: center;
+cursor: pointer;
+}
+
+.brand-left img {
+height: 40px;
+margin-right: 10px;
+}
+
+.brand-left h1 {
+font-size: 20px;
+margin: 0;
+}
+
+.burger {
+font-size: 24px;
+cursor: pointer;
+user-select: none;
+}
+
+/* Menü */
+.menu {
+  display: none;
+  background-color: #444;
+  color: #fff;
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  border-radius: 8px;
+  min-width: 200px;
+  z-index: 1000;
+}
+
+.menu.open {
+  display: block;
+}
+.menu ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+
+.menu li {
+padding: 10px 15px;
+cursor: pointer;
+}
+
+.menu li:hover {
+background-color: #555;
+}
+
+/* Sections */
+.section {
+margin-top: 20px;
+}
+
+/* Login */
+#login {
+position: absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+display:flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+z-index:1000;
+}
+
+input, select, button {
+padding:10px;
+margin:10px;
+font-size:16px;
+}
+
+/* Map */
+#map {
+height: 60vh;
+margin: 10px 20px;
+border-radius: 10px;
+}
+
+/* TaskBox */
+#taskBox {
+background: #cde7ef;
+padding: 20px;
+margin: 20px;
+border-radius: 20px;
+}
+
+.correct {
+background: #a6f3a6;
+}
+
+.false {
+background: #ffb3b3;
+}
+
+/* ---------------- */
+/* Leaflet Controls */
+/* ---------------- */
+
+/* Suchfeld kleiner machen */
+.leaflet-control-geocoder {
+  transform: scale(0.9);
+  transform-origin: top left;
+}
+
+/* Zoom unter Suche */
+.leaflet-control-zoom {
+  margin-top: 55px;
+  margin-left: 10px;
+}
+
+.ruleBox{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.ruleBox h2{
+margin-top:0;
+color:#333;
+}
+
+.ruleBox ul{
+padding-left:20px;
+line-height:1.6;
+}
+
+#mapJugendherberge {
+  height: 500px;   /* gleich wie Postenlauf */
+  margin: 10px 20px;
+  border-radius: 10px;
+}
+
+#mapJugendherberge {
+  height: 60vh;
+  margin: 10px 20px;
+  border-radius: 10px;
+}
+
+.leaflet-control-zoom {
+  margin-top: 55px;
+  margin-left: 10px;
+}
+
+/* Container */
+.jug-container {
+  display: flex;
+  justify-content: center;   /* alles mittig */
+  align-items: flex-start;
+  gap: 40px;                 /* Abstand zwischen Text & Bild */
+  margin: 40px auto;
+  width: 85%;                /* NICHT volle Breite */
+}
+
+/* TEXT schmaler */
+.info-box {
+  flex: 1;
+  max-width: 400px;          /* 👉 begrenzt Breite */
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.info-box {
+  border-left: 5px solid #4CAF50;
+}
+
+/* BILD größer */
+.jug-img {
+  flex: 1;
+  max-width: 500px;          /* 👉 Bild größer als Text */
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .jug-container {
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .info-box, .jug-img {
+    max-width: 100%;
+  }
+}
+
+

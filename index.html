@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Postenlauf Karte</title>
+
+  <link rel="stylesheet" href="style_test.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header id="brandTop" class="brand-top">
+    <div class="brand-left" onclick="scrollToHeroTop()">
+      <img src="chen_weiss.png">
+      <h1>THE CHEN</h1>
+
+      <div class="brand-left" onclick="scrollToHeroTop()"></div>
+    </div>
+    <div id="menuButton" class="burger" onclick="toggleMenu()">☰</div>
+  </header>
+
+  <!-- Menü -->
+  <nav id="menu" class="menu">
+    <ul>
+      <li onclick="showContent('postenlauf')">Postenlauf</li>
+      <li onclick="showContent('spielregeln')">Spielregeln</li>
+      <li onclick="showContent('jugendherberge')">Jugendherberge</li>
+    </ul>
+  </nav>
+
+  <!-- Login -->
+  <div id="login">
+    <h2>Team Login</h2>
+    <select id="team">
+      <option>Team A</option>
+      <option>Team B</option>
+      <option>Team C</option>
+      <option>Team D</option>
+      <option>Team E</option>
+    </select>
+    <input type="password" id="password" placeholder="Passwort">
+    <button onclick="login()">Login</button>
+    <p id="loginError"></p>
+  </div>
+
+  <!-- Inhalte -->
+  <div id="content">
+
+    <!-- Postenlauf -->
+    <div id="postenlauf" class="section" style="display:none;">
+      <div id="map">
+        <div id="startPuzzle" class="start-puzzle" style="display:none;">
+          <h3>Zahlenrätsel — Klickt auf die Rakete</h3>
+          <p>Klickt auf die Rakete auf der Karte und löst das 9-stellige Zahlenrätsel.</p>
+
+          <!-- Puzzle-Container: wird per JavaScript befüllt -->
+          <div id="puzzle"></div>
+          <p id="puzzleResult" class="puzzle-message"></p>
+          <div style="margin-top:8px; text-align:right;"><button
+              onclick="document.getElementById('startPuzzle').style.display='none'">Schliessen</button></div>
+        </div>
+        <!-- Fullscreen toggle button: unten rechts (für diese Karte) -->
+        <button class="map-full-btn" data-target="map" onclick="toggleMapFullscreen('map')" title="Vollbild">⤢</button>
+      </div>
+      <div id="taskBox">
+        <h3 id="taskTitle"></h3>
+        <p id="taskText"></p>
+        <input id="answer" placeholder="Antwort" type="text" autocomplete="off">
+        <button onclick="checkAnswer()">Antwort prüfen</button>
+        <p id="result"></p>
+      </div>
+    </div>
+
+    <!-- Spielregeln & Punkte -->
+    <div id="spielregeln" class="section" style="display:none; padding:10px; max-width: 100%;">
+
+      <h1>🗺️ Spielregeln & Punkte</h1>
+
+      <div class="ruleBox">
+        <h2>🎯 Ziel</h2>
+        <p>
+          Sammelt als Gruppe möglichst viele Punkte.<br>
+          Die Gruppe mit den meisten Punkten gewinnt!
+        </p>
+      </div>
+
+      <div class="ruleBox">
+        <h2>📏 Spielregeln</h2>
+        <ul>
+          <li>Fair Play steht an erster Stelle 😉</li>
+          <li><strong>Teaming ist verboten</strong></li>
+          <li>Keine gegenseitige Hilfe zwischen Gruppen</li>
+          <li>Kurz Hallo sagen ist okay</li>
+          <li>Gruppen dürfen nicht längere Zeit gemeinsam unterwegs sein.</li>
+          <li>Beweisfotos ohne alle Gruppenmitglieder zählen nicht.</li>
+        </ul>
+      </div>
+
+      <div class="ruleBox">
+        <h2>👥 Gruppen & Start</h2>
+        <ul>
+          <li>Es gibt 5 Gruppen.</li>
+          <li>Jede Gruppe zieht zu Beginn einen Startposten, den sie zuerst besuchen muss.</li>
+          <li>Danach dürfen alle weiteren Posten in beliebiger Reihenfolge besucht werden.</li>
+          <li>Die Gruppe muss immer zusammenbleiben.</li>
+        </ul>
+      </div>
+
+      <div class="ruleBox">
+        <h2>⏰ Spielende</h2>
+        <ul>
+          <li>Späteste Rückkehr: <strong>16:00 Uhr</strong> am Ziel.</li>
+          <li>Für jede Minute Verspätung gibt es <strong>2 Minuspunkte</strong>.</li>
+          <li>Falls ihr euch verspätet, Lisa sofort per WhatsApp informieren.</li>
+        </ul>
+      </div>
+
+      <div class="ruleBox">
+        <h2>❓ Kontakt & Hilfe</h2>
+        <p>
+          Alle Beweise, Zahlen & Fotos an Lisa senden.<br><br>
+
+          Bei jedem eingesendeten Foto oder Video muss der Posten-Buchstabe
+          (z. B. <strong>„Posten B“</strong>) klar dazugeschrieben werden.<br>
+
+          Einsendungen ohne Posten-Buchstaben werden nicht gewertet.
+        </p>
+
+        <p>
+          <strong>Lisa</strong><br>
+          📱 <a href="tel:+41779798165">077 979 81 65</a>
+        </p>
+
+        <p>
+          <strong>🚨 Im Notfall</strong><br>
+
+          <strong>Rahu</strong><br>
+          📱 <a href="tel:+41788265742">078 826 57 42</a><br><br>
+
+          <strong>Leonie</strong><br>
+          📱 <a href="tel:+41795608151">079 560 81 51</a>
+        </p>
+
+      </div>
+
+      <div class="ruleBox">
+        <h2>⭐ Punkte sammeln</h2>
+
+        <h3>📍 Posten besuchen</h3>
+        <ul>
+          <li>Insgesamt gibt es <strong>15 Posten</strong>.</li>
+          <li>Für jeden besuchten Posten gibt es <strong>10 Punkte</strong>.</li>
+          <li>Beweis: Gruppenfoto mit allen Gruppenmitgliedern an Lisa senden.</li>
+        </ul>
+
+        <h3>🧩 Aufgaben an den Posten</h3>
+        <ul>
+          <li>An jedem Posten gibt es eine Aufgabe, um eine Koordinatenzahl zu erhalten.</li>
+          <li>Die komplette Koordinate muss am Schluss an Lisa geschickt werden.</li>
+          <li>Ist die Koordinate korrekt → alles gut ✅</li>
+          <li>Sind <strong>3 oder mehr Fehler</strong> in der Koordinate → <strong>-5 Punkte</strong></li>
+        </ul>
+
+        <h3>🏃 Schnelligkeit</h3>
+        <p>(nur wenn man mindestens 13 Posten besucht hat!)</p>
+        <ul>
+          <li>🥇 1. Gruppe: 15 Punkte</li>
+          <li>🥈 2. Gruppe: 10 Punkte</li>
+          <li>🥉 3. Gruppe: 5 Punkte</li>
+        </ul>
+
+        <h3>➕ Zusatzpunkte</h3>
+        <p>
+          Alle Fotos und Videos werden ausschliesslich für die Challenges verwendet
+          und danach gelöscht, falls die abgebildeten Personen dies wünschen.
+        </p>
+
+        <h3>💃 TikTok-Dance-Challenge</h3>
+        <ul>
+          <li>10 Punkte pro Dance</li>
+          <li>Maximal 3 Tänze pro Gruppe</li>
+        </ul>
+
+        <h3>📸 Foto-Challenges</h3>
+        <ul>
+          <li>5 Punkte pro Foto</li>
+          <li>Maximal 5 Fotos</li>
+        </ul>
+
+        <h3>🔄 Tausch-Challenge</h3>
+        <ul>
+          <li>Die Gruppe mit dem kreativsten / lustigsten Gegenstand</li>
+          <li>Entscheidung durch das OK</li>
+          <li>→ 20 Punkte</li>
+        </ul>
+
+      </div>
+
+      <div class="ruleBox">
+
+        <h2>💃 TikTok Dance Challenge Regeln</h2>
+
+        <ul>
+          <li>Die Teilnahme an der TikTok-Dance-Challenge ist freiwillig.</li>
+          <li>Niemand muss mitmachen oder gefilmt werden.</li>
+          <li>Es ist nicht nötig, dass alle Gruppenmitglieder im Video sind.</li>
+          <li>Niemand darf gedrängt oder ausgelacht werden.</li>
+          <li>Videos werden nur für die Challenge verwendet.</li>
+          <li>Veröffentlichung nur mit Zustimmung aller Personen.</li>
+          <li>Videos können danach gelöscht werden.</li>
+          <li>Respektvoller Umgang ist Pflicht.</li>
+        </ul>
+
+      </div>
+
+      <div class="ruleBox">
+
+        <h2>ℹ️ Hinweise zur Durchführung</h2>
+
+        <ul>
+          <li>Video-Vorlagen findet ihr in der Gruppe <strong>exkursion_2026</strong>.</li>
+          <li>Eure Videos könnt ihr an Lisa schicken.</li>
+        </ul>
+
+      </div>
+
+      <div class="ruleBox">
+
+        <h2>🔄 Tausch-Challenge Regeln</h2>
+
+        <ul>
+          <li>Jede Gruppe beginnt mit einer <strong>Büroklammer</strong>.</li>
+          <li>Es darf nichts gekauft werden.</li>
+          <li>Alles muss durch Tausch entstehen.</li>
+          <li>Gewinner ist der kreativste Gegenstand.</li>
+          <li>Keine Tricks oder Betrug.</li>
+          <li>Keine gefährlichen Gegenstände.</li>
+          <li>Gewinner wird vom OK Team entschieden.</li>
+          <li>Es können mehrere Gruppen gewinnen.</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+    <!-- Jugendherberge -->
+    <div id="jugendherberge" class="section" style="display:none;">
+
+      <h2 style="padding: 10px;">🏨 Jugendherberge Zürich</h2>
+
+      <div id="mapJugendherberge">
+        <button class="map-full-btn" data-target="mapJugendherberge" onclick="toggleMapFullscreen('mapJugendherberge')" title="Vollbild">⤢</button>
+      </div>
+
+      <div class="jug-container" style="margin-top:20px;">
+        <div class="info-box" style="width:100%;">
+          <div class="jug-container" style="margin-top:20px;">
+            <div style="display:flex; flex-direction:column; gap:20px;">
+
+              <h2 style="text-align:center;">🎓 Lernenden-Exkursion 2026 – Zürich</h2>
+              <p style="text-align:center; color:#666;">Programm, Zeitplan, Inhalte und Verantwortlichkeiten</p>
+
+              <div class="info-box">
+                <h3>📅 Mittwoch, 5. August 2026</h3>
+                <div class="time-block">08:00 — Besammlung Bahnhof Bern, Treffpunkt: grossen Anzeigetafel</div>
+                <div class="time-block">08:31 — Abfahrt auf Gleis 8</div>
+                <div class="time-block">09:40 — Treffpunkt Zürich HB (beim grossen Blauen Engel)</div>
+                <div class="time-block">09:45 — Aufbruch zur Jugendherberge </div>
+                <div class="time-block">10:07 — Ankunft Jugendherberge </div>
+                <div class="time-block">10:34 — Aufbruch zum Chinagarten </div>
+                <div class="time-block">11:10 — Ankunft im Chinagarten</div>
+                <div class="time-block">11:11 — Mittagessen, Picknick (selbst mitbringen)</div>
+                <div class="time-block">12:30 — Geomatik-Aktivität</div>
+                <div class="time-block">16:00 — Treffpunkt am Ziel des Postenlaufs</div>
+                <div class="time-block">17:00 — Check-in und Zimmerbezug</div>
+                <div class="time-block">18:00 — Abendessen in der Jugi</div>
+                <div class="time-block">19:00 — Rangverkündigung der Geomatik-Aktivität</div>
+                 <div class="time-block">19:00 — Freizeit</div>
+                <div class="time-block">22:00 — Nachtruhe</div>
+              </div>
+
+              <div class="info-box">
+                <h3>📅 Donnerstag, 6. August 2026</h3>
+                <div class="time-block">07:30 — Frühstück in der Jugendherberge</div>
+                <div class="time-block">08:30 — Aufbruch zum Uetliberg </div>
+                <div class="time-block">09:40 — Ankunft Uetliberg (Treffpunkt für die Gäste)</div>
+                <div class="time-block">09:50 — Planetenweg </div>
+                <div class="time-block">11:50 — Ankunft Bergstation Felsenegg</div>
+                <div class="time-block">11:55 — Ankunft Restaurant</div>
+                <div class="time-block">13:00 — Aufbruch zum FIFA-Museum</div>
+                <div class="time-block">13:50 — Ankunft FIFA-Museum</div>
+                <div class="time-block">17:10 — Aufbruch zurück zur Jugendherberge</div>
+                <div class="time-block">17:30 — Ankunft Jugendherberge</div>
+                <div class="time-block">18:00 — Abendessen</div>
+                <div class="time-block">19:00 — Freizeit</div>
+                <div class="time-block">22:00 — Nachtruhe</div>
+                <p style="margin-top:10px;"><strong>Gast:</strong> Christoph Streit</p>
+              </div>
+
+              <div class="info-box">
+                <h3>📅 Freitag, 7. August 2026</h3>
+                <div class="time-block">07:15 — Frühstück in der Jugendherberge</div>
+                <div class="time-block">08:00 — Check-Out, Gepäck deponieren</div>
+                <div class="time-block">09:00 — Abfahrt zum Tempodrom Winterthur</div>
+                <div class="time-block">10:13 — Ankunft Gokart</div>
+                <div class="time-block">10:30 — Gokart</div>
+                <div class="time-block">12:30 — Mittagessen</div>
+                <div class="time-block">14:00 — Aufbruch zur Jugi</div>
+                <div class="time-block">15:22 — Gepäck abholen</div>
+                <div class="time-block">15:40 — Aufbruch nach Bern</div>
+                <div class="time-block">17:24 — Ankunft Bern Bahnhof</div>
+                <p style="margin-top:10px;"><strong>Gast:</strong> Brigitte Bieri, Fridolin Wicki</p>
+              </div>
+
+              <div class="info-box">
+                <h3>⚠️ Änderungen</h3>
+                <p>Änderungen – insbesondere witterungsbedingt – sind vorbehalten.</p>
+              </div>
+
+              <div class="info-box">
+                <h3>ℹ️ Informationen</h3>
+                <p><strong>Unterkunft</strong><br>Jugendherberge Zürich, Mutschellenstrasse 114, CH-8038 Zürich</p>
+                <p><strong>Teilnehmende</strong><br>22 Lernende swisstopo (KV, Informatik, Mediamatik und Geomatik), 8 Berufsbildende swisstopo und 3 Gäste.</p>
+                <p><strong>Kosten</strong><br>Die Kosten für Eintritte, Transporte, Verpflegung (teilweise) und Unterkunft werden von swisstopo übernommen. Auslagen wie Getränke usw. gehen zu Lasten der Teilnehmenden.</p>
+                <p><strong>Verpflegung</strong><br>Das Picknick für Mittwochmittag geht zu Lasten der Teilnehmenden. Bitte selbst mitbringen! Die Kosten für das Mittagessen am Donnerstag und Freitag werden von swisstopo übernommen.</p>
+                <p><strong>Tenü</strong><br>Bequeme Kleidung, gutes Schuhwerk, Sonnenschutz, Regenschutz</p>
+                <p><strong>Gepäck</strong><br>Kleine Reisetasche oder Koffer, Rucksack für Wanderung.</p>
+                <p><strong>Mitnehmen</strong><br>GA oder Halbtax-Abonnement, Lernenden-Ausweis, Handtuch, Regenschutz, warme Kleidung, Picknick für den ersten Tag, festes Schuhwerk, Spiele (Volleyball, Uno etc.)</p>
+                <p><strong>SAP</strong><br>Die Teilnahme an der Exkursion gilt als Arbeitszeit. Pro Tag werden 8.3 Stunden angerechnet.</p>
+                <p>Für die Verbuchung gelten folgende Kostenstellen:</p>
+                <p><strong>Lernende:</strong><br>CATS 7241 Exkursion<br>PT 1610</p>
+                <p><strong>Berufs- und Praxisbildende sowie Gäste:</strong><br>CATS 7241 Exkursion<br>PT 1100 Dienstreise Inland</p>
+              </div>
+
+              <div class="info-box">
+                <h3>👥 Kontakte</h3>
+                <ul>
+                  <li>Chen Ling Shan, 077 979 81 65</li>
+                  <li>Rajkumar Rahul, 078 826 57 42</li>
+                  <li>Gurtner Leonie, 079 560 81 51</li>
+                  <li>Wondrak Stephan, 079 468 42 91</li>
+                  <li>Bascio Alessandra, 076 390 33 03</li>
+                  <li>Gäste: Fridolin Wicki, Brigitte Bieri, Christoph Streit</li>
+                </ul>
+              </div>
+
+              <div class="info-box">
+                <h3>📸 Fotos/Videos</h3>
+                <p>Während der Exkursion werden Fotos und Videos gemacht. Eine Auswahl dieser Fotos und Videos wird in der Hauszeitung topo sowie in Präsentationen und an Veranstaltungen publiziert. Falls wir keine Fotos und/oder Videos dieses Anlasses, auf welchen du erkennbar bist, publizieren dürfen, teile dies bitte bis 24 Stunden vor dem Anlass schriftlich Lisa oder Alessandra Bascio mit. (Rechtliche Grundlage Art. 6 BPDV).</p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+      <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+      <script src="script_test.js"></script>
+
+    </div>
+
+  </div>
+
+  </body>
+
+  </html>

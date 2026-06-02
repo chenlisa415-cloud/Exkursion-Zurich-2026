@@ -1,0 +1,684 @@
+/* Grundlegendes */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Header */
+.brand-top {
+  width: 100%;
+  background-color: #7bbae4;
+  color: #fff;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+.brand-left {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+}
+
+.brand-left img {
+  height: 40px;
+  width: auto;
+}
+
+.brand-left h1 {
+  font-size: 18px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.burger {
+  font-size: 28px;
+  cursor: pointer;
+  user-select: none;
+  padding: 5px 10px;
+}
+
+@media (min-width: 768px) {
+  .brand-left h1 {
+    font-size: 20px;
+  }
+}
+
+.menu {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s ease;
+  background: white;
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  min-width: 200px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+
+.menu.open {
+  height: 180px;
+  /* anpassen je nach Inhalt */
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 5px 0;
+}
+
+.menu li {
+  padding: 15px 20px;
+  cursor: pointer;
+  color: #333;
+  font-size: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.menu li:last-child {
+  border-bottom: none;
+}
+
+/* dezenter Hover */
+.menu li:hover,
+.menu li:active {
+  background-color: #e8f4ff;
+  color: #0754a7;
+}
+
+@media (max-width: 600px) {
+  .menu {
+    right: 5px;
+    left: 5px;
+    min-width: auto;
+  }
+}
+
+/* Sections */
+.section {
+  margin-top: 0;
+  padding-bottom: 20px;
+  width: 100%;
+}
+
+/* Login */
+#login {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+#login h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+input,
+select,
+button {
+  padding: 14px 16px;
+  margin: 10px auto;
+  font-size: 16px;
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+input,
+select {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+}
+
+button {
+  background: #7bbae4;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  background: #5a95c0;
+}
+
+#loginError {
+  color: red;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* Map */
+#map{
+  position:relative; /* wichtig für Overlay (Copyright) */
+  height:350px; /* vergrößert für bessere Sicht */
+  margin:10px;
+  border-radius:10px;
+  width:calc(100% - 20px);
+}
+
+/* Start Puzzle Overlay innerhalb der Karte */
+#startPuzzle{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  z-index:10002;
+  background:#ffffff;
+  padding:12px 14px;
+  border-radius:10px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+  width:320px;
+  max-width:90%;
+  text-align:left;
+}
+#startPuzzle h3{ margin:0 0 8px; font-size:16px; }
+.puzzle-row{ display:flex; gap:8px; align-items:center; margin:6px 0; }
+.puzzle-row input{ flex:1; padding:8px; border-radius:6px; border:1px solid #ccc; }
+.puzzle-row button{ padding:8px 10px; background:#7bbae4; color:#fff; border:none; border-radius:6px; cursor:pointer; }
+.puzzle-status{ margin-left:6px; font-weight:600; font-size:13px; }
+.puzzle-status.correct{ color: #0a8a0a; }
+.puzzle-status.false{ color: #c0392b; }
+.puzzle-message{ margin-top:8px; font-size:13px; }
+.puzzle-message.success{ color: #0a8a0a; font-weight:700; }
+
+
+@media (max-width:600px){
+  /* Mobil: großzügige, aber nicht zu große Darstellung */
+  #map{ height:40vh; margin:10px 5px; width:calc(100% - 10px); }
+}
+
+@media (min-width:768px){
+  /* Desktop: deutlich größer */
+  #map{ height:70vh; margin:10px 20px; width:calc(100% - 40px); }
+}
+
+/* TaskBox */
+#taskBox {
+  background: #cde7ef;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 15px;
+  width: calc(100% - 20px);
+}
+
+#taskBox h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+#taskBox p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+#answer {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  font-size: 16px;
+  border: 1px solid #999;
+  border-radius: 8px;
+}
+
+#taskBox button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #7bbae4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#taskBox button:active {
+  background: #5a95c0;
+}
+
+#result {
+  margin-top: 15px;
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 6px;
+}
+
+@media (min-width: 768px) {
+  #taskBox {
+    margin: 20px;
+    width: calc(100% - 40px);
+  }
+}
+
+.correct {
+  background: #a6f3a6;
+}
+
+.false {
+  background: #ffb3b3;
+}
+
+/* ---------------- */
+/* Leaflet Controls */
+/* ---------------- */
+/* Suchfeld kleiner machen */
+.leaflet-control-geocoder {
+  transform: scale(0.9);
+  transform-origin: top left;
+}
+
+/* Zoom unter Suche */
+.leaflet-control-zoom {
+  margin-top: 55px;
+  margin-left: 10px;
+}
+
+.ruleBox {
+  background: white;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ruleBox h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 18px;
+}
+
+.ruleBox h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.ruleBox h3 {
+  font-size: 16px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+.ruleBox ul {
+  padding-left: 20px;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.ruleBox p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .ruleBox {
+    padding: 20px;
+    margin: 20px 0;
+  }
+}
+
+/* Kontakte Box */
+.contact-box {
+  background: #ffffff;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-left: 5px solid #7bbae4;
+}
+.contact-box h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+.contact-box ul {
+  padding-left: 20px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+#mapJugendherberge{
+  position:relative;
+  height:350px;
+  margin:10px;
+  border-radius:10px;
+  width:calc(100% - 20px);
+}
+@media (max-width:600px){ #mapJugendherberge{ height:40vh; } }
+@media (min-width:768px){ #mapJugendherberge{ height:70vh; } }
+
+.leaflet-control-zoom {
+  margin-top: 55px;
+  margin-left: 10px;
+}
+
+/* Container */
+.jug-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 20px 10px;
+  width: auto;
+}
+
+/* TEXT schmaler */
+.info-box {
+  flex: 1;
+  max-width: 100%;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-box {
+  border-left: 5px solid #ffffff;
+}
+
+/* BILD größer */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .jug-container {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin: 40px auto;
+    width: 85%;
+  }
+
+  .info-box {
+    max-width: 400px;
+  }
+
+  .jug-img {
+    max-width: 500px;
+    max-height: 600px;
+  }
+}
+
+.custom-marker .marker-circle {
+  width: 30px;
+  height: 30px;
+  background-color: #0754a7;
+  /* blau */
+  color: white;
+  text-align: center;
+  line-height: 30px;
+  border-radius: 50%;
+  font-weight: bold;
+  border: 2px solid white;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.custom-marker .marker-circle.start-marker {
+  background-color: rgb(214, 12, 12);
+}
+
+/* Basis für Navigation */
+.nav {
+  position: relative;
+  background: #333;
+  color: #fff;
+  font-family: sans-serif;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu>li {
+  position: relative;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+/* Untermenü */
+.submenu {
+  display: none;
+  /* versteckt */
+  position: absolute;
+  top: 100%;
+  /* direkt unter Parent */
+  left: 0;
+  background: #444;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-width: 150px;
+  border-radius: 4px;
+  z-index: 1000;
+}
+
+.submenu li {
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.menu>li:hover .submenu {
+  display: block;
+  /* sichtbar beim Hover */
+}
+
+/* Optional: Icon */
+.menu-toggle {
+  display: none;
+  /* für mobile, optional */
+}
+
+/* Zoom etwas unter Suche */
+.leaflet-control-zoom {
+  margin-top: 50px;
+  /* Höhe des Geocoder-Felds berücksichtigen */
+  margin-left: 10px;
+}
+
+/* Mobile-friendly Leaflet Kontrollen */
+@media (max-width:600px){
+  .leaflet-control-zoom{ margin-top:45px; margin-left:5px; }
+  .leaflet-control{ box-shadow:0 1px 5px rgba(0,0,0,0.4) !important; }
+  .leaflet-control-zoom-in, .leaflet-control-zoom-out{ font-size:18px !important; width:36px !important; height:36px !important; line-height:36px !important; }
+  .leaflet-control-geocoder{ transform:scale(0.6); transform-origin:top right; margin:2px; }
+  .leaflet-control-geocoder input{ width:80px; font-size:10px; padding:2px 4px; }
+  /* Layer-Button kleiner machen (Karte / Satellit) */
+  .leaflet-control-layers{ font-size:12px; padding:6px; border-radius:8px; }
+  .leaflet-control-layers-toggle{ width:28px; height:28px; }
+}
+
+@media (max-width: 600px) {
+  .leaflet-control-geocoder input {
+    width: 130px;
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .leaflet-control-geocoder {
+    transform: scale(0.85);
+  }
+}
+
+/* Touch-freundlichere Schaltflächen */
+@media (hover: none) and (pointer: coarse) {
+
+  input,
+  select,
+  button,
+  .menu li {
+    font-size: 16px;
+    padding: 16px;
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  button {
+    line-height: 48px;
+  }
+
+  /* ========================= */
+  /* LEAFLET BUTTONS SMALL */
+  /* ========================= */
+  /* Zoom Buttons (+ / -) */
+  .leaflet-control-zoom a {
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    font-size: 14px;
+  }
+
+  /* Layer Button (Karte / Satellit) */
+  .leaflet-control-layers{ background:rgba(255,255,255,0.9); border-radius:12px; padding:6px; box-shadow:0 4px 12px rgba(0,0,0,0.2); font-size:12px; }
+  .leaflet-control-layers-toggle{ width:28px; height:28px; }
+
+  /* Suchfeld (Geocoder) */
+  .leaflet-control-geocoder {
+    transform: scale(0.65);
+    transform-origin: top right;
+  }
+
+  .leaflet-control-geocoder input {
+    font-size: 12px;
+    padding: 4px;
+  }
+}
+
+/* ------------------------------- */
+/* Compact Layer Control (Karte/Satellit)
+   - Toggle-Icon, Text und Radio/Checkboxen kompakt halten
+   - wirkt auf Mobile & Desktop konsistent
+*/
+.leaflet-control-layers{
+  font-size:12px; /* kompakter Text */
+  padding:4px 6px; /* weniger Innenabstand */
+  border-radius:8px;
+  line-height:1;
+}
+.leaflet-control-layers .leaflet-control-layers-toggle{
+  width:26px;
+  height:26px;
+  min-width:26px;
+  min-height:26px;
+  border-radius:6px;
+}
+.leaflet-control-layers .leaflet-control-layers-list{
+  max-width:200px;
+  padding:4px;
+}
+.leaflet-control-layers .leaflet-control-layers-list label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 6px;
+  font-size:12px;
+}
+.leaflet-control-layers input[type="radio"],
+.leaflet-control-layers input[type="checkbox"]{
+  width:14px;
+  height:14px;
+  margin:0 4px 0 0;
+  vertical-align:middle;
+}
+
+@media (min-width:768px){
+  /* Desktop: leicht größere Lesbarkeit, trotzdem kompakt */
+  .leaflet-control-layers{ font-size:13px; padding:6px 8px; }
+  .leaflet-control-layers .leaflet-control-layers-toggle{ width:28px; height:28px; }
+  .leaflet-control-layers .leaflet-control-layers-list label{ font-size:13px; padding:6px 8px; gap:10px; }
+  .leaflet-control-layers input[type="radio"], .leaflet-control-layers input[type="checkbox"]{ width:16px; height:16px; }
+}
+
+/* Copyright-Overlay innerhalb der Karte (automatisch sichtbar) */
+#map::after{
+  content: "© Lisa Chen";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(255,255,255,0.85);
+  color: #333;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* Fullscreen-Button im Kartenbereich (unten rechts) */
+.map-full-btn{
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 10003;
+  background: #ffffffcc;
+  border: 1px solid #ddd;
+  color: #0754a7;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px; /* small squared corners */
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  font-size: 16px;
+}
+.map-full-btn:active{ transform: translateY(1px); }
+
+/* Vollbild-Modus für die Karte */
+.map-fullscreen{
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  z-index: 10001 !important;
+}
+
+/* Verhindert Scrollen im Hintergrund, wenn Karte fullscreen ist */
+.no-scroll{ overflow: hidden; }
+
+/* Wenn Button im Vollbild-Modus (Icon wechseln) */
+.map-full-btn.full-mode{ background:#0754a7; color:#fff; }
+
+
+
