@@ -680,5 +680,11 @@ img {
 /* Wenn Button im Vollbild-Modus (Icon wechseln) */
 .map-full-btn.full-mode{ background:#0754a7; color:#fff; }
 
+.time-block {
+  font-weight: normal;
+}
 
+.time-block strong {
+  font-weight: 700;
+}
 
